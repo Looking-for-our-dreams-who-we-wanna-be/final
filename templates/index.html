@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Web Python</title>
+    <style>
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #ffffff; 
+            color: #ba7b7c; 
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+   
+        .recuadro-titulo {
+            background-color: #fdecda;
+            padding: 20px; 
+            box-shadow: 0px 4px 15px #eaccad;
+            border: 2px solid #fff6ed;
+            border-top: none; 
+            width: 100%; 
+            border-radius: 0 0 30px 30px; 
+            text-align: center;
+            margin-bottom: 30px;
+            box-sizing: border-box;
+        }
+
+        .site-header {
+            margin: 0;
+            font-size: 2em;
+            color: #ba7b7c;
+        }
+
+        .contenido-central {
+            text-align: center;
+            max-width: 800px;
+            padding: 0 20px;
+        }
+
+        h3 {
+            font-weight: normal;
+            line-height: 1.5;
+        }
+
+    
+        .recuadro {
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #ba7b7c;
+            text-align: center;
+        }
+
+        form {
+            background-color: #ffffff; 
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(186, 123, 124, 0.2); 
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap; 
+            justify-content: center;
+        }
+
+        input[type="number"], select {
+            padding: 12px;
+            border: 2px solid #d7a9a9; 
+            border-radius: 8px;
+            font-size: 1.1em;
+            color: #ba7b7c;
+            width: 120px; 
+            text-align: center;
+            transition: border-color 0.3s;
+            background-color: #ffffff;
+        }
+
+        input[type="number"]:focus, select:focus {
+            border-color: #ba7b7c; 
+            outline: none;
+        }
+
+        select {
+            width: 70px;
+            background-color: #f2e2e2; 
+            cursor: pointer;
+        }
+
+        button[type="submit"] {
+            background-color: #ba7b7c; 
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.1s;
+        }
+
+        button[type="submit"]:hover {
+            background-color: #c88e83; 
+        }
+
+        button[type="submit"]:active {
+            transform: scale(0.98);
+        }
+
+        .resultado-box {
+            margin-top: 30px;
+            padding: 15px 40px;
+            background-color: #e5c5c5; 
+            color: #fff;
+            border-radius: 10px;
+            font-size: 1.5em;
+            font-weight: 600;
+            text-align: center;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="recuadro-titulo">
+        <h2 class="site-header">¡Bienvenido a Nuestra Calculadora Web!</h2> 
+    </div>
+
+    <div class="contenido-central">
+        <img src="https://iffaprenderonline.com/wp-content/uploads/2023/02/Logo-UNEFA.jpg" alt="Logo UNEFA" width="350" style="max-width: 100%; height: auto;">
+        
+        <h3><strong>
+            Con nuestra calculadora web, podrás realizar operaciones básicas<br> desde la comodidad de tu celular o computador.<br>
+            ¡Solo unos clics y tus cálculos serán más fáciles!
+        </h3></strong>
+    </div>
+
+    <div class="recuadro">Ingrese los valores</div>
+
+    <form method="POST">
+        <input type="number" name="num1" step="any" placeholder="Número 1" required>
+        
+        <select name="operacion">
+            <option value="suma">+</option>
+            <option value="resta">-</option>
+            <option value="multi">*</option>
+            <option value="div">/</option>
+        </select>
+
+        <input type="number" name="num2" step="any" placeholder="Número 2" required>
+        <button type="submit">Calcular</button>
+    </form>
+
+    {% if resultado is not none %}
+        <div class="resultado-box">
+            Resultado: {{ resultado }}
+        </div>
+    {% endif %}
+
+</body>
+</html>
